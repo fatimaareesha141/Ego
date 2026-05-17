@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychological Concepts</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Id, Ego, and Superego</h1>
+        </header>
+        <main class="text-container">
+            <section class="concept">
+                <h2>Id (Id)</h2>
+                <p>Id hamari zehniyat ka woh hissa hai jo buniyadi, jinsi aur tajawuzat se bharpoor khwahishat par mushtamil hota hai. Yeh 'khushi ke usool' par kaam karta hai, yaani fori itminan chahta hai, chahe nataij kuch bhi hon.</p>
+                <button class="details-btn">More Detail</button>
+                <div class="details">
+                    <ul>
+                        <li>Id paidaish ke waqt se mojood hota hai.</li>
+                        <li>Yeh shakhsiyat ka ibtidai aur buniyadi hissa hai.</li>
+                        <li>Yeh "pleasure principle" par kaam karta hai, matlab fori lazzat aur itminan ki talash mein rehta hai.</li>
+                        <li>Id ki khwahishat ghair shaoori (unconscious) hoti hain.</li>
+                        <li>Misal: Bhook lagne par foran khana khane ki khwahish, chahe munasib waqt ho ya na ho.</li>
+                    </ul>
+                </div>
+            </section>
+            <section class="concept">
+                <h2>Ego (Ana)</h2>
+                <p>Ego 'haqeeqat ke usool' par chalta hai. Yeh id ki khwahishat ko samajhta hai aur unhein aisi tareeqay se poora karne ki koshish karta hai jo samaj mein qabil-e-qubool ho. Ego id aur superego ke darmiyan sulah safai ka kaam karta hai.</p>
+                <button class="details-btn">More Detail</button>
+                <div class="details">
+                    <ul>
+                        <li>Ego bachpan mein develop hota hai.</li>
+                        <li>Yeh "reality principle" par kaam karta hai.</li>
+                        <li>Ego, Id ki khwahishat ko samajhta hai aur unhein samaj mein qabil-e-qubool tareeqay se poora karne ki koshish karta hai.</li>
+                        <li>Yeh Id (khwahishat) aur Superego (akhlaqiyat) ke darmiyan ek mediator ka kaam karta hai.</li>
+                        <li>Misal: Bhook lagne par, Ego aapko batata hai ke khana churane ke bajaye, aap khareed kar khayen ya sabr karen.</li>
+                    </ul>
+                </div>
+            </section>
+            <section class="concept">
+                <h2>Superego (Fauq al-Ana)</h2>
+                <p>Superego hamaray akhlaaqiyat aur standards ka hissa hai jo hum apne walidain aur samaj se seekhtay hain. Yeh 'ikhlaki usool' par kaam karta hai aur humein sahi aur ghalat mein tameez karne mein madad deta hai. Yeh jurm aur sharam ke ehsaas ko janam de sakta hai.</p>
+                <button class="details-btn">More Detail</button>
+                <div class="details">
+                    <ul>
+                        <li>Superego 5 saal ki umar ke aas paas develop hota hai.</li>
+                        <li>Yeh walidain aur samaj se seekhe gaye akhlaqi usoolon aur standards ka majmua hai.</li>
+                        <li>Yeh "morality principle" par kaam karta hai.</li>
+                        <li>Misal: Imtehan mein naqal karne ka moqa milne par, Superego aapko rokay ga kyun ke yeh ghalat hai.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <p>&copy; 2023 Psychological Concepts. All Rights Reserved.</p>
+        </footer>
+    </div>
+    <script>
+        document.querySelectorAll('.details-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const details = button.nextElementSibling;
+                const isVisible = details.style.display === 'block';
+                document.querySelectorAll('.details').forEach(d => d.style.display = 'none');
+                details.style.display = isVisible ? 'none' : 'block';
+                button.textContent = isVisible ? 'More Detail' : 'Less Detail';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problem Solver</title>
+    <link rel="stylesheet" href="solution.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Apni Mushkil Batayein</h1>
+            <a href="index.html" class="home-link">Home</a>
+        </header>
+        <main>
+            <section id="problem-input">
+                <textarea id="problem-text" placeholder="Aapki Id, Ego, ya Superego se mutaliq kya mushkil hai? Yahan likhein..."></textarea>
+                <button id="solve-btn">Hal Talash Karein</button>
+            </section>
+            <section id="solution" style="display: none;">
+                <div class="solution-content">
+                    <h2>Tajziya aur Hal</h2>
+                    <p id="analysis"></p>
+                    <h3>5-Qadam Roadmap</h3>
+                    <ol id="roadmap">
+                    </ol>
+                </div>
+            </section>
+            <section id="sorry-message" style="display: none;">
+                <div class="solution-content">
+                    <h2>Mazarat</h2>
+                    <p>Hum sirf Id, Ego, aur Superego se mutaliq sawalat ka jawab de sakte hain.</p>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <p>&copy; 2026 Psychological Concepts. All Rights Reserved.</p>
+        </footer>
+    </div>
+    <div id="cube-container" style="display: none;">
+        <div class="cube">
+            <div class="face front"></div>
+            <div class="face back"></div>
+            <div class="face right"></div>
+            <div class="face left"></div>
+            <div class="face top"></div>
+            <div class="face bottom"></div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('solve-btn').addEventListener('click', () => {
+            const problem = document.getElementById('problem-text').value.toLowerCase();
+            const keywords = ['id', 'ego', 'superego', 'khwahish', 'control nahi hota', 'fori', 'sharam', 'ghalat', 'jurm', 'decision', 'faisla', 'samajh nahi'];
+            const containsKeywords = keywords.some(keyword => problem.includes(keyword));
+
+            if (problem.trim() === '') {
+                alert('Please describe your problem.');
+                return;
+            }
+
+            document.getElementById('problem-input').style.display = 'none';
+            document.getElementById('cube-container').style.display = 'block';
+
+            setTimeout(() => {
+                document.getElementById('cube-container').style.display = 'none';
+
+                if (containsKeywords) {
+                    let analysisText = '';
+                    if (problem.includes('khwahish') || problem.includes('control nahi hota') || problem.includes('fori')) {
+                        analysisText = "Aisa lagta hai ke aapki Id (khwahishat) aur Ego (haqeeqat) ke darmiyan kashmakash hai. Aap fori lazzat chahte hain, lekin aapka Ego usay aam samaj ke mutabiq poora karna chahta hai.";
+                    } else if (problem.includes('sharam') || problem.includes('ghalat') || problem.includes('jurm')) {
+                        analysisText = "Aap shayad apne Superego (akhlaqiyat) ki wajah se pareshan hain. Ho sakta hai ke aapne koi aisa kaam kiya ho jo aapke akhlaqi usoolon ke khilaf ho, jiski wajah se aapko sharmindagi ya jurm ka ehsaas ho raha hai.";
+                    } else if (problem.includes('decision') || problem.includes('faisla') || problem.includes('samajh nahi')) {
+                        analysisText = "Aapke Ego ko Id aur Superego ke darmiyan faisla karne mein mushkil ho rahi hai. Aapko ek taraf apni khwahishat poori karni hain aur doosri taraf akhlaqi usoolon par bhi qaim rehna hai.";
+                    } else {
+                        analysisText = "Aapki mushkil ka tajziya karne ke liye, hamara system aapke masle ko Id, Ego, aur Superego ke nuqta-e-nazar se dekh raha hai.";
+                    }
+                    document.getElementById('analysis').textContent = analysisText;
+
+                    const roadmap = [
+                        "<strong>Pehla Qadam: Masle ko Qubool Karein:</strong> Sab se pehle, yeh tasleem karein ke aapko ek mushkil darpesh hai aur aap usay hal karna chahte hain.",
+                        "<strong>Doosra Qadam: Apne Khayalat ko Likhein:</strong> Apni pareshani aur us se mutaliq khayalat ko ek diary mein likhne se aapko wazahat mil sakti hai.",
+                        "<strong>Teesra Qadam: Id, Ego, aur Superego ko Samjhein:</strong> Apne masle ko Id, Ego, aur Superego ke framework mein samajhne ki koshish karein. Is se aapko asal wajah ka pata chal sakta hai.",
+                        "<strong>Chautha Qadam: Mukhtalif Hal sochein:</strong> Apne Ego ki madad se mukhtalif hal sochein jo aapki Id ki khwahishat ko bhi poora karein aur Superego ke usoolon ke bhi khilaf na hon.",
+                        "<strong>Panchwan Qadam: Ek Professional se Madad lein:</strong> Agar aapki pareshani barh rahi hai, to ek maahir-e-nafsiyat se zaroor mashwara karein. Woh aapko behtar tareeqay se guide kar sakte hain."
+                    ];
+                    const roadmapList = document.getElementById('roadmap');
+                    roadmapList.innerHTML = '';
+                    roadmap.forEach(step => {
+                        const li = document.createElement('li');
+                        li.innerHTML = step;
+                        roadmapList.appendChild(li);
+                    });
+
+                    document.getElementById('solution').style.display = 'block';
+                } else {
+                    document.getElementById('sorry-message').style.display = 'block';
+                }
+            }, 2500); // Cube animation duration
+        });
+    </script>
+</body>
+</html>
